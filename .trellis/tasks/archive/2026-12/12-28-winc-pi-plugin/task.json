@@ -1,0 +1,28 @@
+{
+  "id": "winc-pi-plugin",
+  "name": "winc-pi-plugin",
+  "title": "Winc 插件：发送选区到 Pi 终端",
+  "description": "开发 Winc code 插件，将编辑器框选行以 @file#Lx-y 形式粘贴到 Winc 终端中运行的 pi agent",
+  "status": "completed",
+  "dev_type": null,
+  "scope": null,
+  "package": null,
+  "priority": "P2",
+  "creator": "lsf",
+  "assignee": "lsf",
+  "createdAt": "2026-12-28",
+  "completedAt": "2026-12-28",
+  "branch": null,
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {
+    "allow_no_model": "true"
+  }
+}

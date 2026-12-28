@@ -1,0 +1,24 @@
+{
+  "id": "trailing-space",
+  "name": "trailing-space",
+  "title": "末尾空格间隔与 Git 初始化",
+  "description": "在 Pi 引用末尾追加空格间隔，并初始化 Git 仓库",
+  "status": "completed",
+  "dev_type": null,
+  "scope": null,
+  "package": null,
+  "priority": "P2",
+  "creator": null,
+  "assignee": null,
+  "createdAt": "2026-12-28",
+  "completedAt": "2026-12-28",
+  "branch": null,
+  "base_branch": null,
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {
+    "backfilled": true
+  }
+}

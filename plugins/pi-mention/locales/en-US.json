@@ -1,0 +1,21 @@
+{
+  "plugin.name": "Pi Selection Mention",
+  "plugin.description": "Send the current selection to the pi prompt in a terminal as @file#Lstart-end.",
+  "menu.send.title": "Send to Pi Terminal",
+  "button.send.title": "Send to Pi Terminal",
+  "setting.showTerminal.title": "Show terminal after sending",
+  "setting.showTerminal.description": "Bring the terminal panel to the front and focus the target terminal after sending; turn off to paste in the background.",
+  "error.no-editor": "The current tab is not a text editor.",
+  "error.no-document": "No text document is available.",
+  "error.no-selection": "No selection information is available.",
+  "error.unsaved": "The current file has not been saved to disk, so no path reference can be built.",
+  "error.remote": "Sending remote (SSH) files to a local terminal is not supported yet.",
+  "error.no-terminal": "No terminal is running. Start pi in a Winc terminal first.",
+  "error.no-active-terminal": "There are several terminals but no active one. Activate the target terminal in the terminal panel first.",
+  "error.user-action": "Winc rejected this paste because the user action expired. Trigger the action again.",
+  "error.paste-rejected": "The terminal was closed or the running program does not accept this paste.",
+  "error.permission": "The terminals permission is missing. Approve it in the plugin settings and try again.",
+  "error.generic": "Send failed: {message}",
+  "error.request": "Communication with Winc failed: {message}",
+  "error.file-permission": "The file permission is missing (required to read the selection). Approve it in the plugin settings and try again."
+}

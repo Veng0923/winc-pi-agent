@@ -1,0 +1,21 @@
+{
+  "plugin.name": "Pi 选区引用",
+  "plugin.description": "把当前选区以 @文件#L行号 的形式发送到终端中运行的 pi 输入框。",
+  "menu.send.title": "发送到 Pi 终端",
+  "button.send.title": "发送到 Pi 终端",
+  "setting.showTerminal.title": "发送后显示终端",
+  "setting.showTerminal.description": "发送后把终端面板带到前台并聚焦目标终端；关闭则只在后台粘贴。",
+  "error.no-editor": "当前标签不是文本编辑器。",
+  "error.no-document": "没有可用的文本文档。",
+  "error.no-selection": "没有可用的选区信息。",
+  "error.unsaved": "当前文件尚未保存到磁盘，无法生成路径引用。",
+  "error.remote": "暂不支持把远程文件（SSH）发送到本地终端。",
+  "error.no-terminal": "没有运行中的终端，请先在 Winc 终端里启动 pi。",
+  "error.no-active-terminal": "有多个终端但没有活动终端，请先在终端面板中激活要发送的终端。",
+  "error.user-action": "Winc 拒绝了本次粘贴（操作许可已失效），请重新触发一次。",
+  "error.paste-rejected": "终端已关闭或当前程序不接受这次粘贴。",
+  "error.permission": "缺少终端权限，请在插件设置中批准后重试。",
+  "error.generic": "发送失败：{message}",
+  "error.request": "与 Winc 通信失败：{message}",
+  "error.file-permission": "缺少文件权限（读取选区信息需要），请在插件设置中批准后重试。"
+}

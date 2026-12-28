@@ -1,0 +1,64 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "code",
+  "id": "pi.mention",
+  "name": "%plugin.name%",
+  "description": "%plugin.description%",
+  "version": "0.1.0",
+  "winc": ">=0.4.0",
+  "license": "MIT",
+  "categories": ["ai", "tools"],
+  "platforms": ["macos", "linux", "windows"],
+  "permissions": [
+    { "kind": "process", "command": "python3" },
+    { "kind": "process", "command": "python" },
+    "terminals",
+    "file"
+  ],
+  "main": {
+    "command": {
+      "default": "python3 ${plugin:dir}/main.py",
+      "windows": "python ${plugin:dir}/main.py"
+    },
+    "platforms": ["macos", "linux", "windows"]
+  },
+  "contributes": {
+    "menus": [
+      {
+        "command": "main:pi.mention.send",
+        "where": ["editor", "selection"],
+        "title": "%menu.send.title%"
+      }
+    ],
+    "keybindings": [
+      {
+        "key": "cmd+alt+k",
+        "command": "main:pi.mention.send",
+        "platforms": ["macos"]
+      },
+      {
+        "key": "ctrl+alt+k",
+        "command": "main:pi.mention.send",
+        "platforms": ["linux", "windows"]
+      }
+    ],
+    "buttons": [
+      {
+        "command": "main:pi.mention.send",
+        "where": "toolbar",
+        "title": "%button.send.title%",
+        "icon": "winc:send"
+      }
+    ],
+    "settings": [
+      {
+        "key": "showTerminal",
+        "title": "%setting.showTerminal.title%",
+        "description": "%setting.showTerminal.description%",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  }
+}
