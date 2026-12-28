@@ -5,7 +5,7 @@
   "id": "pi.mention",
   "name": "%plugin.name%",
   "description": "%plugin.description%",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "winc": ">=0.4.0",
   "license": "MIT",
   "categories": ["ai", "tools"],
@@ -18,10 +18,42 @@
   ],
   "main": {
     "command": {
-      "default": "python3 ${plugin:dir}/main.py",
-      "windows": "python ${plugin:dir}/main.py"
+      "default": "python3 ${plugin:dir}/.winc-bin/main.py",
+      "windows": "python ${plugin:dir}/.winc-bin/main.py"
     },
-    "platforms": ["macos", "linux", "windows"]
+    "platforms": ["macos", "linux", "windows"],
+    "binaries": {
+      "macos-arm64": {
+        "url": "https://github.com/Veng0923/winc-pi-agent/releases/download/v0.1.1/pi-mention-macos-arm64.zip",
+        "sha256": "d35a6a25a150fc3f4057a397036119b95ebd0b0d8a6369920dc73ee358d7db48",
+        "size": 5485
+      },
+      "macos-x64": {
+        "url": "https://github.com/Veng0923/winc-pi-agent/releases/download/v0.1.1/pi-mention-macos-x64.zip",
+        "sha256": "d35a6a25a150fc3f4057a397036119b95ebd0b0d8a6369920dc73ee358d7db48",
+        "size": 5485
+      },
+      "linux-arm64": {
+        "url": "https://github.com/Veng0923/winc-pi-agent/releases/download/v0.1.1/pi-mention-linux-arm64.zip",
+        "sha256": "d35a6a25a150fc3f4057a397036119b95ebd0b0d8a6369920dc73ee358d7db48",
+        "size": 5485
+      },
+      "linux-x64": {
+        "url": "https://github.com/Veng0923/winc-pi-agent/releases/download/v0.1.1/pi-mention-linux-x64.zip",
+        "sha256": "d35a6a25a150fc3f4057a397036119b95ebd0b0d8a6369920dc73ee358d7db48",
+        "size": 5485
+      },
+      "windows-arm64": {
+        "url": "https://github.com/Veng0923/winc-pi-agent/releases/download/v0.1.1/pi-mention-windows-arm64.zip",
+        "sha256": "d35a6a25a150fc3f4057a397036119b95ebd0b0d8a6369920dc73ee358d7db48",
+        "size": 5485
+      },
+      "windows-x64": {
+        "url": "https://github.com/Veng0923/winc-pi-agent/releases/download/v0.1.1/pi-mention-windows-x64.zip",
+        "sha256": "d35a6a25a150fc3f4057a397036119b95ebd0b0d8a6369920dc73ee358d7db48",
+        "size": 5485
+      }
+    }
   },
   "contributes": {
     "menus": [

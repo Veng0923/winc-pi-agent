@@ -12,17 +12,27 @@ The plugin only pastes the reference into the pi input box. It **never presses E
 
 ## Install
 
+### From the Winc Registry
+
+Install **Pi Selection Mention** from Winc's plugin marketplace (**Settings → Plugins → Add Plugin**). Winc downloads the archive for your platform and architecture from this repository's GitHub Release, verifies its size and SHA-256, and extracts it into the plugin folder's `.winc-bin`.
+
 ### Load from a local folder (development)
+
+A development plugin is loaded in place and Winc downloads nothing, so stage the program into `.winc-bin` first:
+
+```bash
+bash scripts/stage.sh
+```
 
 1. Open Winc's **Settings → Plugins → Add Plugin → Load Development Plugin**.
 2. Choose the repository root `winc-pi-agent` (which contains `plugins/pi-mention`), or choose `plugins/pi-mention` directly.
 3. Enable the plugin and approve the requested permissions.
 
-You can also check and pack it from the command line:
+You can also check and pack it from the command line (stage `.winc-bin` first, or delete it before packing so the ZIP stays small):
 
 ```bash
 winc plugin check plugins/pi-mention
-winc plugin pack plugins/pi-mention -o /tmp/pi-mention-0.1.0.zip
+winc plugin pack plugins/pi-mention -o /tmp/pi-mention-0.1.1.zip
 ```
 
 ### Install from a ZIP
@@ -68,6 +78,12 @@ The plugin **always sends to the active terminal** (it does not detect pi by pro
 - `file`: required by `winc/getEditor` to read the path and selection lines of documents with a disk path. **The plugin never reads or writes file contents.**
 - `process` (`python3` / `python`): start the plugin's Python main process.
 
+## Data
+
+- **Reads**: the editor metadata returned by `winc/getEditor {text: false}` (document path, workspace-relative folder paths, selection line and column numbers but not the text), the language of the terminal list and the active terminal tab, `showTerminal` from the plugin settings, and the interface locale. It never reads or writes workspace files.
+- **Stores**: nothing. The plugin writes no files, keeps no state between requests, and creates no cache. Only short diagnostics go to `stderr` for the Winc log.
+- **Sends**: the `@path#Lstart-end ` reference to the active Winc terminal through `winc/pasteTerminalText`, and that is all. The plugin makes no network requests and sends nothing to any external service.
+
 ## Known limitations
 
 - Only the `@file#L…` reference is sent, **not the selected text**. In pi's interactive input, `@` is just path completion and does not expand file contents, so the model has to read the file itself; **unsaved changes in Winc are not included**.
@@ -91,7 +107,10 @@ From the repository root:
 
 ```bash
 python3 -m unittest discover -s tests -v
+bash scripts/stage.sh
 winc plugin check plugins/pi-mention
 ```
+
+`scripts/stage.sh` copies `main.py` and `locales/` into `plugins/pi-mention/.winc-bin` (git-ignored), mirroring what the release archives contain. The release workflow `.github/workflows/release.yml` builds the six `pi-mention-<platform>-<arch>.zip` archives from this source on a `v*` tag push, publishes them in the GitHub Release, and the manifest records their URL, SHA-256 and size.
 
 `tests/test_plugin.py` launches `main.py` as a subprocess and simulates Winc's `winc/initialize`, `winc/activeEditorChanged`, `winc/action`, `winc/getEditor`, `winc/listTerminals` and `winc/pasteTerminalText` over the real Content-Length framed protocol.

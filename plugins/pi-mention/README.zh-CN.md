@@ -12,17 +12,27 @@
 
 ## 安装
 
+### 从 Winc Registry 安装
+
+在 Winc 的插件市场（「设置 → 插件 → 添加插件」）中安装「Pi 选区引用」。Winc 会从本仓库的 GitHub Release 下载对应平台和架构的压缩包，核对大小与 SHA-256 后解压到插件目录的 `.winc-bin`。
+
 ### 从本地目录加载（开发模式）
+
+开发插件是就地加载的，Winc 不会下载程序，所以需要先把程序摆到 `.winc-bin`：
+
+```bash
+bash scripts/stage.sh
+```
 
 1. 打开 Winc 的「设置 → 插件 → 添加插件 → 加载开发插件」。
 2. 选择仓库根目录 `winc-pi-agent`（包含 `plugins/pi-mention`），或直接选择 `plugins/pi-mention` 目录。
 3. 启用插件并按提示批准权限。
 
-也可以使用命令行检查/打包：
+也可以使用命令行检查/打包（先执行 `.winc-bin` 暂存；打包前删掉 `.winc-bin` 可让 ZIP 更小）：
 
 ```bash
 winc plugin check plugins/pi-mention
-winc plugin pack plugins/pi-mention -o /tmp/pi-mention-0.1.0.zip
+winc plugin pack plugins/pi-mention -o /tmp/pi-mention-0.1.1.zip
 ```
 
 ### 从打包 ZIP 安装
@@ -68,6 +78,12 @@ winc plugin pack plugins/pi-mention -o /tmp/pi-mention-0.1.0.zip
 - `file`：`winc/getEditor` 读取带磁盘路径文档的路径与选区行号时需要。**插件本身不读取也不写入任何文件内容。**
 - `process`（`python3` / `python`）：启动本插件的 Python 主进程。
 
+## 数据说明
+
+- **读取**：`winc/getEditor {text: false}` 返回的编辑器元数据（文档路径、工作区/已添加文件夹路径、选区行列号，不含文本内容），终端列表与活动终端标签，插件设置 `showTerminal`，以及界面语言。不读写工作区文件。
+- **保存**：不保存任何数据。插件不写文件、不在请求之间保留状态、不创建缓存；仅有少量诊断信息写入 `stderr` 供 Winc 日志使用。
+- **发送**：只通过 `winc/pasteTerminalText` 把 `@路径#L起-止 ` 引用文本粘贴到当前活动的 Winc 终端，除此之外不发送任何内容；不发起网络请求，也不向任何外部服务上传数据。
+
 ## 已知限制
 
 - 只发送 `@文件#L行号` 引用，**不发送选中文本内容**。pi 交互输入里的 `@` 只是路径补全，不会自动展开文件内容，模型需要自己用 read 工具读取；因此 Winc 中**未保存的修改不会被 pi 读到**。
@@ -91,7 +107,10 @@ winc plugin pack plugins/pi-mention -o /tmp/pi-mention-0.1.0.zip
 
 ```bash
 python3 -m unittest discover -s tests -v
+bash scripts/stage.sh
 winc plugin check plugins/pi-mention
 ```
+
+`scripts/stage.sh` 会把 `main.py` 与 `locales/` 复制到 `plugins/pi-mention/.winc-bin`（已被 git 忽略），内容与发布压缩包一致。发布工作流 `.github/workflows/release.yml` 在推送 `v*` 标签时从本源码构建六个 `pi-mention-<平台>-<架构>.zip`，发布到 GitHub Release；清单中记录它们的 URL、SHA-256 与大小。
 
 `tests/test_plugin.py` 会以子进程方式启动 `main.py`，通过真实的 `Content-Length` 分帧协议模拟 Winc 的 `winc/initialize`、`winc/activeEditorChanged`、`winc/action`、`winc/getEditor`、`winc/listTerminals` 与 `winc/pasteTerminalText`。

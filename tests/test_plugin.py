@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Protocol-level tests for the pi.mention Winc plugin using a fake Winc process."""
 
+import hashlib
 import json
 import os
 import queue
+import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import unittest
@@ -68,9 +71,9 @@ class FrameReader(object):
 
 
 class PluginProcess(object):
-    def __init__(self):
+    def __init__(self, main=MAIN):
         self.proc = subprocess.Popen(
-            [sys.executable, str(MAIN)],
+            [sys.executable, str(main)],
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
@@ -131,6 +134,7 @@ class ScenarioResult(object):
 
 def run_scenario(
     *,
+    main=MAIN,
     locale="en-US",
     settings=None,
     workspace=None,
@@ -146,7 +150,7 @@ def run_scenario(
     action="send",
     context_path=None,
 ):
-    proc = PluginProcess()
+    proc = PluginProcess(main)
     requests = []
     notifications = []
     init_settings = dict(settings) if settings is not None else {"showTerminal": True}
@@ -589,6 +593,54 @@ class PiMentionPluginTests(unittest.TestCase):
         )
         self.assertEqual(result.requests, [])
         self.assertEqual(result.notifications, [])
+
+    def test_staged_layout_runs_from_winc_bin(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / ".winc-bin"
+            target.mkdir()
+            shutil.copy(MAIN, target / "main.py")
+            shutil.copytree(PLUGIN_DIR / "locales", target / "locales")
+            result = run_scenario(
+                main=target / "main.py",
+                locale="zh-CN",
+                get_editor=editor_fixture(),
+                terminals=ACTIVE_TERMINAL,
+            )
+            self.assert_single_paste(result, "@src/foo.c#L10-11 ")
+
+    def test_manifest_starts_program_from_winc_bin(self):
+        manifest = json.loads((PLUGIN_DIR / "plugin.json").read_text(encoding="utf-8"))
+        command = manifest["main"]["command"]
+        self.assertEqual(command["default"], "python3 ${plugin:dir}/.winc-bin/main.py")
+        self.assertEqual(command["windows"], "python ${plugin:dir}/.winc-bin/main.py")
+
+    def test_manifest_binaries_match_packaged_archives(self):
+        manifest = json.loads((PLUGIN_DIR / "plugin.json").read_text(encoding="utf-8"))
+        binaries = manifest["main"]["binaries"]
+        targets = [
+            "macos-arm64",
+            "macos-x64",
+            "linux-arm64",
+            "linux-x64",
+            "windows-arm64",
+            "windows-x64",
+        ]
+        self.assertEqual(sorted(binaries), sorted(targets))
+        with tempfile.TemporaryDirectory() as tmp:
+            subprocess.check_call(
+                [sys.executable, str(ROOT / "scripts" / "package.py"), "-o", tmp],
+                stdout=subprocess.DEVNULL,
+            )
+            for target in targets:
+                item = binaries[target]
+                data = (Path(tmp) / ("pi-mention-%s.zip" % target)).read_bytes()
+                self.assertEqual(item["sha256"], hashlib.sha256(data).hexdigest(), target)
+                self.assertEqual(item["size"], len(data), target)
+                self.assertEqual(
+                    item["url"],
+                    "https://github.com/Veng0923/winc-pi-agent/releases/download/v%s/"
+                    "pi-mention-%s.zip" % (manifest["version"], target),
+                )
 
     def test_manifest_and_locales_are_complete(self):
         manifest = json.loads((PLUGIN_DIR / "plugin.json").read_text(encoding="utf-8"))

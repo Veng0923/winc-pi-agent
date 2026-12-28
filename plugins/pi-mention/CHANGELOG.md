@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+- Package the plugin program (`main.py` and `locales/`) as per-platform archives built by GitHub Actions and published in the repository's GitHub Release.
+- Declare `main.binaries` so Winc downloads the archives into `.winc-bin` on install and update; `main.command` now starts `${plugin:dir}/.winc-bin/main.py`.
+- Document the data the plugin reads, stores and sends.
+- Development loading now requires staging the program into `.winc-bin` with `scripts/stage.sh`.
+
 ## 0.1.0
 
 - Initial release: send the current editor selection as `@file#Lstart-end ` (trailing space as a separator) to the active Winc terminal running pi.

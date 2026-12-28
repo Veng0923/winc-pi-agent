@@ -3,3 +3,4 @@ __pycache__/
 result
 result-*
 .trellis/config.yaml
+.winc-bin/
