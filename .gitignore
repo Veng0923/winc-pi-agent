@@ -4,3 +4,4 @@ result
 result-*
 .trellis/config.yaml
 .winc-bin/
+dist/
