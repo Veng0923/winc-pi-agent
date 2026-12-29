@@ -2,10 +2,10 @@
   "$schema": "https://winc.si/schema/plugin.schema.json",
   "manifestVersion": 1,
   "type": "code",
-  "id": "pi.mention",
+  "id": "veng0923.pi-mention",
   "name": "%plugin.name%",
   "description": "%plugin.description%",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "winc": ">=0.4.0",
   "license": "MIT",
   "categories": ["ai", "tools"],
@@ -24,41 +24,41 @@
     "platforms": ["macos", "linux", "windows"],
     "binaries": {
       "macos-arm64": {
-        "url": "https://github.com/Veng0923/winc-pi-agent/releases/download/v0.1.1/pi-mention-macos-arm64.zip",
-        "sha256": "d35a6a25a150fc3f4057a397036119b95ebd0b0d8a6369920dc73ee358d7db48",
-        "size": 5485
+        "url": "https://github.com/Veng0923/winc-pi-agent/releases/download/v0.1.2/pi-mention-macos-arm64.zip",
+        "sha256": "1e2d66d5d0c5ff20fa59a195697562e0b584421e0e61d53f8889eff6bc73011e",
+        "size": 5493
       },
       "macos-x64": {
-        "url": "https://github.com/Veng0923/winc-pi-agent/releases/download/v0.1.1/pi-mention-macos-x64.zip",
-        "sha256": "d35a6a25a150fc3f4057a397036119b95ebd0b0d8a6369920dc73ee358d7db48",
-        "size": 5485
+        "url": "https://github.com/Veng0923/winc-pi-agent/releases/download/v0.1.2/pi-mention-macos-x64.zip",
+        "sha256": "1e2d66d5d0c5ff20fa59a195697562e0b584421e0e61d53f8889eff6bc73011e",
+        "size": 5493
       },
       "linux-arm64": {
-        "url": "https://github.com/Veng0923/winc-pi-agent/releases/download/v0.1.1/pi-mention-linux-arm64.zip",
-        "sha256": "d35a6a25a150fc3f4057a397036119b95ebd0b0d8a6369920dc73ee358d7db48",
-        "size": 5485
+        "url": "https://github.com/Veng0923/winc-pi-agent/releases/download/v0.1.2/pi-mention-linux-arm64.zip",
+        "sha256": "1e2d66d5d0c5ff20fa59a195697562e0b584421e0e61d53f8889eff6bc73011e",
+        "size": 5493
       },
       "linux-x64": {
-        "url": "https://github.com/Veng0923/winc-pi-agent/releases/download/v0.1.1/pi-mention-linux-x64.zip",
-        "sha256": "d35a6a25a150fc3f4057a397036119b95ebd0b0d8a6369920dc73ee358d7db48",
-        "size": 5485
+        "url": "https://github.com/Veng0923/winc-pi-agent/releases/download/v0.1.2/pi-mention-linux-x64.zip",
+        "sha256": "1e2d66d5d0c5ff20fa59a195697562e0b584421e0e61d53f8889eff6bc73011e",
+        "size": 5493
       },
       "windows-arm64": {
-        "url": "https://github.com/Veng0923/winc-pi-agent/releases/download/v0.1.1/pi-mention-windows-arm64.zip",
-        "sha256": "d35a6a25a150fc3f4057a397036119b95ebd0b0d8a6369920dc73ee358d7db48",
-        "size": 5485
+        "url": "https://github.com/Veng0923/winc-pi-agent/releases/download/v0.1.2/pi-mention-windows-arm64.zip",
+        "sha256": "1e2d66d5d0c5ff20fa59a195697562e0b584421e0e61d53f8889eff6bc73011e",
+        "size": 5493
       },
       "windows-x64": {
-        "url": "https://github.com/Veng0923/winc-pi-agent/releases/download/v0.1.1/pi-mention-windows-x64.zip",
-        "sha256": "d35a6a25a150fc3f4057a397036119b95ebd0b0d8a6369920dc73ee358d7db48",
-        "size": 5485
+        "url": "https://github.com/Veng0923/winc-pi-agent/releases/download/v0.1.2/pi-mention-windows-x64.zip",
+        "sha256": "1e2d66d5d0c5ff20fa59a195697562e0b584421e0e61d53f8889eff6bc73011e",
+        "size": 5493
       }
     }
   },
   "contributes": {
     "menus": [
       {
-        "command": "main:pi.mention.send",
+        "command": "main:veng0923.pi-mention.send",
         "where": ["editor", "selection"],
         "title": "%menu.send.title%"
       }
@@ -66,18 +66,18 @@
     "keybindings": [
       {
         "key": "cmd+alt+k",
-        "command": "main:pi.mention.send",
+        "command": "main:veng0923.pi-mention.send",
         "platforms": ["macos"]
       },
       {
         "key": "ctrl+alt+k",
-        "command": "main:pi.mention.send",
+        "command": "main:veng0923.pi-mention.send",
         "platforms": ["linux", "windows"]
       }
     ],
     "buttons": [
       {
-        "command": "main:pi.mention.send",
+        "command": "main:veng0923.pi-mention.send",
         "where": "toolbar",
         "title": "%button.send.title%",
         "icon": "winc:send"

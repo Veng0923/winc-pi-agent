@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Protocol-level tests for the pi.mention Winc plugin using a fake Winc process."""
+"""Protocol-level tests for the veng0923.pi-mention Winc plugin using a fake Winc process."""
 
 import hashlib
 import json
@@ -160,7 +160,7 @@ def run_scenario(
             {
                 "protocol": 1,
                 "version": "0.4.0",
-                "plugin": "pi.mention",
+                "plugin": "veng0923.pi-mention",
                 "locale": locale,
                 "settings": init_settings,
                 "workspace": workspace if workspace is not None else {"path": "/work", "remote": None},
@@ -645,13 +645,13 @@ class PiMentionPluginTests(unittest.TestCase):
     def test_manifest_and_locales_are_complete(self):
         manifest = json.loads((PLUGIN_DIR / "plugin.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["type"], "code")
-        self.assertEqual(manifest["id"], "pi.mention")
+        self.assertEqual(manifest["id"], "veng0923.pi-mention")
         self.assertEqual(manifest["winc"], ">=0.4.0")
         permissions = manifest["permissions"]
         self.assertIn("terminals", permissions)
         self.assertIn("file", permissions)
         self.assertEqual(
-            manifest["contributes"]["menus"][0]["command"], "main:pi.mention.send"
+            manifest["contributes"]["menus"][0]["command"], "main:veng0923.pi-mention.send"
         )
         self.assertIn("editor", manifest["contributes"]["menus"][0]["where"])
         self.assertIn("selection", manifest["contributes"]["menus"][0]["where"])
@@ -659,7 +659,7 @@ class PiMentionPluginTests(unittest.TestCase):
             any(b["where"] == "toolbar" for b in manifest["contributes"]["buttons"])
         )
         keys = [k["command"] for k in manifest["contributes"]["keybindings"]]
-        self.assertEqual(keys, ["main:pi.mention.send", "main:pi.mention.send"])
+        self.assertEqual(keys, ["main:veng0923.pi-mention.send", "main:veng0923.pi-mention.send"])
         self.assertEqual(manifest["contributes"]["settings"][0]["key"], "showTerminal")
         self.assertEqual(manifest["contributes"]["settings"][0]["default"], True)
         # Every %key% in the manifest and every process message key must exist in both locales.

@@ -21,7 +21,7 @@ UNKNOWN = object()
 def log(message):
     """Write diagnostics to stderr; stdout is reserved for protocol frames."""
     try:
-        sys.stderr.write("[pi.mention] %s\n" % message)
+        sys.stderr.write("[veng0923.pi-mention] %s\n" % message)
         sys.stderr.flush()
     except Exception:
         pass

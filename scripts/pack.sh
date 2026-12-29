@@ -3,7 +3,7 @@
 #
 # 依次执行：单元测试 -> winc plugin check -> 构建 6 个平台归档（pi-mention-*.zip）
 # 并按 plugin.json 里的 main.binaries 校验摘要 -> 用 winc plugin pack 生成一个
-# 可直接在 Winc 里安装的 pi.mention-<version>.zip。
+# 可直接在 Winc 里安装的 veng0923.pi-mention-<version>.zip。
 #
 # 用法：
 #   scripts/pack.sh                 # 输出到 dist/
@@ -64,8 +64,8 @@ if command -v winc >/dev/null 2>&1; then
   mkdir -p "$tmp/pi-mention"
   (cd plugins/pi-mention && tar --exclude=.winc-bin -cf - .) | tar -xf - -C "$tmp/pi-mention"
   version="$(python3 -c 'import json; print(json.load(open("plugins/pi-mention/plugin.json"))["version"])')"
-  winc plugin pack "$tmp/pi-mention" -o "$out/pi.mention-$version.zip"
-  echo "可安装 ZIP：$out/pi.mention-$version.zip（安装时 Winc 会从 GitHub Release 下载对应平台归档到 .winc-bin）"
+  winc plugin pack "$tmp/pi-mention" -o "$out/veng0923.pi-mention-$version.zip"
+  echo "可安装 ZIP：$out/veng0923.pi-mention-$version.zip（安装时 Winc 会从 GitHub Release 下载对应平台归档到 .winc-bin）"
 fi
 
 echo "== 产物 =="

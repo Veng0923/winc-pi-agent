@@ -1,4 +1,4 @@
-# Pi 选区引用（pi.mention）
+# Pi 选区引用（veng0923.pi-mention）
 
 把 Winc 编辑器里框选的代码位置，以 Claude Code VS Code 风格的 at-mention 格式（`@文件#L起-止`）直接粘贴到 Winc 终端中正在运行的 pi agent 输入框。
 
@@ -32,7 +32,7 @@ bash scripts/stage.sh
 
 ```bash
 winc plugin check plugins/pi-mention
-winc plugin pack plugins/pi-mention -o /tmp/pi-mention-0.1.1.zip
+winc plugin pack plugins/pi-mention -o /tmp/veng0923.pi-mention-0.1.2.zip
 ```
 
 ### 从打包 ZIP 安装

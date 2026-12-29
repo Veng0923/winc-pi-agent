@@ -1,4 +1,4 @@
-# Pi Selection Mention (pi.mention)
+# Pi Selection Mention (veng0923.pi-mention)
 
 Send the code location selected in Winc to the prompt of a pi agent running in a Winc terminal, using a Claude Code VS Code style at-mention reference (`@file#Lstart-end`).
 
@@ -32,7 +32,7 @@ You can also check and pack it from the command line (stage `.winc-bin` first, o
 
 ```bash
 winc plugin check plugins/pi-mention
-winc plugin pack plugins/pi-mention -o /tmp/pi-mention-0.1.1.zip
+winc plugin pack plugins/pi-mention -o /tmp/veng0923.pi-mention-0.1.2.zip
 ```
 
 ### Install from a ZIP

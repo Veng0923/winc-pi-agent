@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- Rename the plugin ID from `pi.mention` to `veng0923.pi-mention` and the action command to `main:veng0923.pi-mention.send`, using the author's own namespace.
+- Update the diagnostic log prefix and license holder accordingly.
+
 ## 0.1.1
 
 - Package the plugin program (`main.py` and `locales/`) as per-platform archives built by GitHub Actions and published in the repository's GitHub Release.
