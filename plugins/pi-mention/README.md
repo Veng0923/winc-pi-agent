@@ -32,7 +32,7 @@ You can also check and pack it from the command line (stage `.winc-bin` first, o
 
 ```bash
 winc plugin check plugins/pi-mention
-winc plugin pack plugins/pi-mention -o /tmp/veng0923.pi-mention-0.1.2.zip
+winc plugin pack plugins/pi-mention -o /tmp/veng0923.pi-mention-0.1.3.zip
 ```
 
 ### Install from a ZIP
@@ -58,7 +58,7 @@ Use **Settings → Plugins → Add Plugin → Choose ZIP Archive** and select th
 | File inside the workspace / an added folder | Relative path with `/` separators |
 | File outside all open folders | Absolute path |
 
-With multiple cursors only the primary selection is used. A single trailing space is always appended to the pasted text so you can keep typing your question; the space is not part of the path or line range.
+With multiple cursors only the primary selection is used. A single trailing space is always appended to the pasted text so you can keep typing your question; the space is not part of the path or line range. Referencing files outside all open folders requires the plugin's `file` permission with `scope: all` to be approved.
 
 ### Target terminal rules
 
@@ -75,12 +75,12 @@ The plugin **always sends to the active terminal** (it does not detect pi by pro
 ## Permissions
 
 - `terminals`: list terminals and paste text into them (required).
-- `file`: required by `winc/getEditor` to read the path and selection lines of documents with a disk path. **The plugin never reads or writes file contents.**
+- `file` (`scope: all`): required by `winc/getEditor` to read the path and selection lines of documents with a disk path, including accessible files outside the workspace and added folders. The scope covers accessible files on this machine and the connected workspace host; **the plugin never reads or writes file contents.** Upgrading to 0.1.3 widens the scope from the workspace to all accessible files, so Winc may ask you to approve the `file` permission again.
 - `process` (`python3` / `python`): start the plugin's Python main process.
 
 ## Data
 
-- **Reads**: the editor metadata returned by `winc/getEditor {text: false}` (document path, workspace-relative folder paths, selection line and column numbers but not the text), the language of the terminal list and the active terminal tab, `showTerminal` from the plugin settings, and the interface locale. It never reads or writes workspace files.
+- **Reads**: the editor metadata returned by `winc/getEditor {text: false}` (document path, workspace-relative folder paths, selection line and column numbers but not the text), the language of the terminal list and the active terminal tab, `showTerminal` from the plugin settings, and the interface locale. It never reads or writes file contents.
 - **Stores**: nothing. The plugin writes no files, keeps no state between requests, and creates no cache. Only short diagnostics go to `stderr` for the Winc log.
 - **Sends**: the `@path#Lstart-end ` reference to the active Winc terminal through `winc/pasteTerminalText`, and that is all. The plugin makes no network requests and sends nothing to any external service.
 

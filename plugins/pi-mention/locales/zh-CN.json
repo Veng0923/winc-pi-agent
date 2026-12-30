@@ -17,5 +17,5 @@
   "error.permission": "缺少终端权限，请在插件设置中批准后重试。",
   "error.generic": "发送失败：{message}",
   "error.request": "与 Winc 通信失败：{message}",
-  "error.file-permission": "缺少文件权限（读取选区信息需要），请在插件设置中批准后重试。"
+  "error.file-permission": "无法读取当前文件的选区信息（文件权限未批准，或该文件不在授权范围内），请在插件设置中检查文件权限后重试。"
 }

@@ -5,7 +5,7 @@
   "id": "veng0923.pi-mention",
   "name": "%plugin.name%",
   "description": "%plugin.description%",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "winc": ">=0.4.0",
   "license": "MIT",
   "categories": ["ai", "tools"],
@@ -14,7 +14,7 @@
     { "kind": "process", "command": "python3" },
     { "kind": "process", "command": "python" },
     "terminals",
-    "file"
+    { "kind": "file", "scope": "all" }
   ],
   "main": {
     "command": {
@@ -24,34 +24,34 @@
     "platforms": ["macos", "linux", "windows"],
     "binaries": {
       "macos-arm64": {
-        "url": "https://github.com/Veng0923/winc-pi-agent/releases/download/v0.1.2/pi-mention-macos-arm64.zip",
-        "sha256": "1e2d66d5d0c5ff20fa59a195697562e0b584421e0e61d53f8889eff6bc73011e",
-        "size": 5493
+        "url": "https://github.com/Veng0923/winc-pi-agent/releases/download/v0.1.3/pi-mention-macos-arm64.zip",
+        "sha256": "c23f4529cc5262d796b3e69b5846e06c40894114eb561a729c415943143a17f2",
+        "size": 5565
       },
       "macos-x64": {
-        "url": "https://github.com/Veng0923/winc-pi-agent/releases/download/v0.1.2/pi-mention-macos-x64.zip",
-        "sha256": "1e2d66d5d0c5ff20fa59a195697562e0b584421e0e61d53f8889eff6bc73011e",
-        "size": 5493
+        "url": "https://github.com/Veng0923/winc-pi-agent/releases/download/v0.1.3/pi-mention-macos-x64.zip",
+        "sha256": "c23f4529cc5262d796b3e69b5846e06c40894114eb561a729c415943143a17f2",
+        "size": 5565
       },
       "linux-arm64": {
-        "url": "https://github.com/Veng0923/winc-pi-agent/releases/download/v0.1.2/pi-mention-linux-arm64.zip",
-        "sha256": "1e2d66d5d0c5ff20fa59a195697562e0b584421e0e61d53f8889eff6bc73011e",
-        "size": 5493
+        "url": "https://github.com/Veng0923/winc-pi-agent/releases/download/v0.1.3/pi-mention-linux-arm64.zip",
+        "sha256": "c23f4529cc5262d796b3e69b5846e06c40894114eb561a729c415943143a17f2",
+        "size": 5565
       },
       "linux-x64": {
-        "url": "https://github.com/Veng0923/winc-pi-agent/releases/download/v0.1.2/pi-mention-linux-x64.zip",
-        "sha256": "1e2d66d5d0c5ff20fa59a195697562e0b584421e0e61d53f8889eff6bc73011e",
-        "size": 5493
+        "url": "https://github.com/Veng0923/winc-pi-agent/releases/download/v0.1.3/pi-mention-linux-x64.zip",
+        "sha256": "c23f4529cc5262d796b3e69b5846e06c40894114eb561a729c415943143a17f2",
+        "size": 5565
       },
       "windows-arm64": {
-        "url": "https://github.com/Veng0923/winc-pi-agent/releases/download/v0.1.2/pi-mention-windows-arm64.zip",
-        "sha256": "1e2d66d5d0c5ff20fa59a195697562e0b584421e0e61d53f8889eff6bc73011e",
-        "size": 5493
+        "url": "https://github.com/Veng0923/winc-pi-agent/releases/download/v0.1.3/pi-mention-windows-arm64.zip",
+        "sha256": "c23f4529cc5262d796b3e69b5846e06c40894114eb561a729c415943143a17f2",
+        "size": 5565
       },
       "windows-x64": {
-        "url": "https://github.com/Veng0923/winc-pi-agent/releases/download/v0.1.2/pi-mention-windows-x64.zip",
-        "sha256": "1e2d66d5d0c5ff20fa59a195697562e0b584421e0e61d53f8889eff6bc73011e",
-        "size": 5493
+        "url": "https://github.com/Veng0923/winc-pi-agent/releases/download/v0.1.3/pi-mention-windows-x64.zip",
+        "sha256": "c23f4529cc5262d796b3e69b5846e06c40894114eb561a729c415943143a17f2",
+        "size": 5565
       }
     }
   },

@@ -649,7 +649,8 @@ class PiMentionPluginTests(unittest.TestCase):
         self.assertEqual(manifest["winc"], ">=0.4.0")
         permissions = manifest["permissions"]
         self.assertIn("terminals", permissions)
-        self.assertIn("file", permissions)
+        self.assertIn({"kind": "file", "scope": "all"}, permissions)
+        self.assertNotIn("file", permissions)
         self.assertEqual(
             manifest["contributes"]["menus"][0]["command"], "main:veng0923.pi-mention.send"
         )

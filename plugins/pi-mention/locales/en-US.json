@@ -17,5 +17,5 @@
   "error.permission": "The terminals permission is missing. Approve it in the plugin settings and try again.",
   "error.generic": "Send failed: {message}",
   "error.request": "Communication with Winc failed: {message}",
-  "error.file-permission": "The file permission is missing (required to read the selection). Approve it in the plugin settings and try again."
+  "error.file-permission": "Cannot read selection information for this file (the file permission is not approved, or the file is outside the granted scope). Check the file permission in the plugin settings and try again."
 }

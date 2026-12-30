@@ -32,7 +32,7 @@ bash scripts/stage.sh
 
 ```bash
 winc plugin check plugins/pi-mention
-winc plugin pack plugins/pi-mention -o /tmp/veng0923.pi-mention-0.1.2.zip
+winc plugin pack plugins/pi-mention -o /tmp/veng0923.pi-mention-0.1.3.zip
 ```
 
 ### 从打包 ZIP 安装
@@ -58,7 +58,7 @@ winc plugin pack plugins/pi-mention -o /tmp/veng0923.pi-mention-0.1.2.zip
 | 文件在当前工作区 / 已添加文件夹内 | 相对路径，分隔符统一为 `/` |
 | 文件不在任何打开文件夹内 | 绝对路径 |
 
-多光标时只取主选区。引用文本末尾始终附加一个空格，方便直接继续输入问题（空格不是路径/行号的一部分）。
+多光标时只取主选区。引用文本末尾始终附加一个空格，方便直接继续输入问题（空格不是路径/行号的一部分）。引用不在任何打开文件夹内的文件需要批准插件的 `file` 权限（`scope: all`）。
 
 ### 目标终端规则
 
@@ -75,12 +75,12 @@ winc plugin pack plugins/pi-mention -o /tmp/veng0923.pi-mention-0.1.2.zip
 ## 权限说明
 
 - `terminals`：列出终端并向终端粘贴文本（功能必需）。
-- `file`：`winc/getEditor` 读取带磁盘路径文档的路径与选区行号时需要。**插件本身不读取也不写入任何文件内容。**
+- `file`（`scope: all`）：`winc/getEditor` 读取带磁盘路径文档的路径与选区行号时需要，覆盖工作区及已添加文件夹外可访问的文件。该范围涵盖本机及已连接工作区主机上插件可访问的文件；**插件本身不读取也不写入任何文件内容。** 升级到 0.1.3 后权限范围从工作区扩大到所有可访问文件，Winc 可能要求重新批准 `file` 权限。
 - `process`（`python3` / `python`）：启动本插件的 Python 主进程。
 
 ## 数据说明
 
-- **读取**：`winc/getEditor {text: false}` 返回的编辑器元数据（文档路径、工作区/已添加文件夹路径、选区行列号，不含文本内容），终端列表与活动终端标签，插件设置 `showTerminal`，以及界面语言。不读写工作区文件。
+- **读取**：`winc/getEditor {text: false}` 返回的编辑器元数据（文档路径、工作区/已添加文件夹路径、选区行列号，不含文本内容），终端列表与活动终端标签，插件设置 `showTerminal`，以及界面语言。不读写任何文件内容。
 - **保存**：不保存任何数据。插件不写文件、不在请求之间保留状态、不创建缓存；仅有少量诊断信息写入 `stderr` 供 Winc 日志使用。
 - **发送**：只通过 `winc/pasteTerminalText` 把 `@路径#L起-止 ` 引用文本粘贴到当前活动的 Winc 终端，除此之外不发送任何内容；不发起网络请求，也不向任何外部服务上传数据。
 
