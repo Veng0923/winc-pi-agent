@@ -2,7 +2,6 @@
   "plugin.name": "Pi 选区引用",
   "plugin.description": "把当前选区以 @文件#L行号 的形式发送到终端中运行的 pi 输入框。",
   "menu.send.title": "发送到 Pi 终端",
-  "button.send.title": "发送到 Pi 终端",
   "setting.showTerminal.title": "发送后显示终端",
   "setting.showTerminal.description": "发送后把终端面板带到前台并聚焦目标终端；关闭则只在后台粘贴。",
   "error.no-editor": "当前标签不是文本编辑器。",

@@ -656,8 +656,11 @@ class PiMentionPluginTests(unittest.TestCase):
         )
         self.assertIn("editor", manifest["contributes"]["menus"][0]["where"])
         self.assertIn("selection", manifest["contributes"]["menus"][0]["where"])
-        self.assertTrue(
-            any(b["where"] == "toolbar" for b in manifest["contributes"]["buttons"])
+        self.assertFalse(
+            any(
+                b.get("where") == "toolbar"
+                for b in manifest["contributes"].get("buttons", [])
+            )
         )
         keys = [k["command"] for k in manifest["contributes"]["keybindings"]]
         self.assertEqual(keys, ["main:veng0923.pi-mention.send", "main:veng0923.pi-mention.send"])
@@ -678,6 +681,8 @@ class PiMentionPluginTests(unittest.TestCase):
         for key in keys:
             for tag in ("en-US", "zh-CN"):
                 self.assertIn(key, LOCALES[tag], "%s missing in %s" % (key, tag))
+        for tag in ("en-US", "zh-CN"):
+            self.assertNotIn("button.send.title", LOCALES[tag])
         main_source = MAIN.read_text(encoding="utf-8")
         for tag in ("en-US", "zh-CN"):
             for key in LOCALES[tag]:

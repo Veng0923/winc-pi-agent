@@ -32,7 +32,7 @@ bash scripts/stage.sh
 
 ```bash
 winc plugin check plugins/pi-mention
-winc plugin pack plugins/pi-mention -o /tmp/veng0923.pi-mention-0.1.3.zip
+winc plugin pack plugins/pi-mention -o /tmp/veng0923.pi-mention-0.1.4.zip
 ```
 
 ### 从打包 ZIP 安装
@@ -44,8 +44,7 @@ winc plugin pack plugins/pi-mention -o /tmp/veng0923.pi-mention-0.1.3.zip
 1. 在 Winc 终端里启动 `pi`，并让该终端成为终端面板中的**当前活动终端**（点击它的终端标签）。
 2. 在编辑器中框选代码（或不选择，只把光标放在某行），然后通过以下任一方式触发「发送到 Pi 终端」：
    - 编辑器 / 选区右键菜单；
-   - 快捷键 `Ctrl+Alt+K`（macOS 为 `Cmd+Alt+K`，可在「设置 → 快捷键」中重绑）；
-   - 编辑器工具栏上的发送按钮。
+   - 快捷键 `Ctrl+Alt+K`（macOS 为 `Cmd+Alt+K`，可在「设置 → 快捷键」中重绑）。
 3. pi 输入框会出现引用，例如 `@src/foo.c#L10-20 `（末尾带一个空格），停在输入框等待你继续输入并按 Enter。
 
 ### 引用格式
@@ -95,10 +94,10 @@ winc plugin pack plugins/pi-mention -o /tmp/veng0923.pi-mention-0.1.3.zip
 
 1. 按上文加载并启用插件，批准 `terminals`、`file` 与 Python 权限。
 2. 打开一个工作区（例如本仓库），在 Winc 终端里运行 `pi`，保持该终端为活动终端。
-3. 打开一个源文件，框选多行，按 `Ctrl+Alt+K`（macOS `Cmd+Alt+K`）。
+3. 打开一个源文件，框选多行，在编辑器 / 选区右键菜单中选择「发送到 Pi 终端」（也可按 `Ctrl+Alt+K`，macOS 为 `Cmd+Alt+K`）。
 4. 确认 pi 输入框出现 `@相对路径#L起-止 `（末尾带一个空格），光标停在输入框，尚未提交。
 5. 只把光标放在某行再触发，确认出现 `@相对路径#L行号 `（末尾带一个空格）。
-6. 切换到图片等非文本标签页再触发（或从快捷键），确认出现错误提示而不是粘贴旧文件。
+6. 切换到图片等非文本标签页再触发（右键菜单或快捷键），确认出现错误提示而不是粘贴旧文件。
 7. 关闭所有终端后触发，确认提示「没有运行中的终端」。
 
 ## 开发与测试

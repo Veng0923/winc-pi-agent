@@ -1,0 +1,24 @@
+{
+  "id": "remove-toolbar-button",
+  "name": "remove-toolbar-button",
+  "title": "移除右上角发送按钮",
+  "description": "移除编辑器工具栏发送按钮及对应文案，保留右键菜单入口",
+  "status": "completed",
+  "dev_type": null,
+  "scope": null,
+  "package": null,
+  "priority": "P2",
+  "creator": null,
+  "assignee": null,
+  "createdAt": "2026-12-30",
+  "completedAt": "2026-12-30",
+  "branch": null,
+  "base_branch": null,
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {
+    "backfilled": true
+  }
+}

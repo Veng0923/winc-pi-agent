@@ -2,7 +2,6 @@
   "plugin.name": "Pi Selection Mention",
   "plugin.description": "Send the current selection to the pi prompt in a terminal as @file#Lstart-end.",
   "menu.send.title": "Send to Pi Terminal",
-  "button.send.title": "Send to Pi Terminal",
   "setting.showTerminal.title": "Show terminal after sending",
   "setting.showTerminal.description": "Bring the terminal panel to the front and focus the target terminal after sending; turn off to paste in the background.",
   "error.no-editor": "The current tab is not a text editor.",

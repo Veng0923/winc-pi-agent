@@ -32,7 +32,7 @@ You can also check and pack it from the command line (stage `.winc-bin` first, o
 
 ```bash
 winc plugin check plugins/pi-mention
-winc plugin pack plugins/pi-mention -o /tmp/veng0923.pi-mention-0.1.3.zip
+winc plugin pack plugins/pi-mention -o /tmp/veng0923.pi-mention-0.1.4.zip
 ```
 
 ### Install from a ZIP
@@ -44,8 +44,7 @@ Use **Settings → Plugins → Add Plugin → Choose ZIP Archive** and select th
 1. Start `pi` in a Winc terminal and make that terminal the **active terminal** in the terminal panel (click its terminal tab).
 2. In the editor, select some code (or place the cursor on a line), then trigger **Send to Pi Terminal** via any of:
    - the editor / selection context menu;
-   - the shortcut `Ctrl+Alt+K` (macOS `Cmd+Alt+K`, rebindable in **Settings → Keybindings**);
-   - the send button on the editor toolbar.
+   - the shortcut `Ctrl+Alt+K` (macOS `Cmd+Alt+K`, rebindable in **Settings → Keybindings**).
 3. The pi input box receives the reference followed by a trailing space, for example `@src/foo.c#L10-20 `, leaving it ready for you to type the rest and press Enter.
 
 ### Reference format
@@ -95,10 +94,10 @@ The plugin **always sends to the active terminal** (it does not detect pi by pro
 
 1. Load and enable the plugin as described above, approving the `terminals`, `file` and Python permissions.
 2. Open a workspace (for example this repository), run `pi` in a Winc terminal, and keep that terminal active.
-3. Open a source file, select multiple lines, and press `Ctrl+Alt+K` (macOS `Cmd+Alt+K`).
+3. Open a source file, select multiple lines, and choose **Send to Pi Terminal** from the editor / selection context menu (or press `Ctrl+Alt+K`; macOS `Cmd+Alt+K`).
 4. Verify the pi input box shows `@relative/path#Lstart-end ` (with a trailing space), keeps focus there, and has not been submitted.
 5. Put the cursor on a single line and trigger again; verify `@relative/path#Lline ` (with a trailing space).
-6. Switch to a non-text tab (such as an image) and trigger; verify an error notice appears instead of pasting a stale file.
+6. Switch to a non-text tab (such as an image) and trigger from the context menu or shortcut; verify an error notice appears instead of pasting a stale file.
 7. Close all terminals and trigger; verify the "No terminal is running" notice.
 
 ## Development and tests

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4
+
+- Remove the editor toolbar send button and its localized label.
+
 ## 0.1.3
 
 - Request the `file` permission with `scope: all` so files outside the workspace and added folders can be referenced by absolute path.
